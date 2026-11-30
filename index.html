@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>گرامافون خاطرات — روز مادر مبارک</title>
+  <meta name="description" content="تقدیم با عشق به مادرم، به مناسبت روز مادر" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312100f' stroke='%23d4a76a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%237a3138'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ebd0a3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="header">
+      <h1 class="title">تقدیم به مادرم</h1>
+    </header>
+
+    <section class="turntable-section" aria-label="گرامافون خاطرات">
+      <div class="turntable-plinth" id="turntablePlinth">
+        <div class="platter-halo" aria-hidden="true"></div>
+
+        <!-- Vinyl Platter -->
+        <button
+          type="button"
+          class="vinyl-button"
+          id="vinylToggle"
+          aria-label="پخش یا توقف آهنگ"
+        >
+          <div class="vinyl-platter">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-grooves" aria-hidden="true"></div>
+
+              <!-- Rotating Center Label -->
+              <div class="vinyl-label">
+                <svg class="label-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(212,167,106,0.55)" stroke-width="0.9" />
+                  <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(212,167,106,0.28)" stroke-width="0.6" stroke-dasharray="2 3" />
+                </svg>
+                <span class="label-top">روز مادر</span>
+                <span class="label-bottom">مبارک</span>
+              </div>
+            </div>
+
+            <!-- Stationary specular sheen over spinning vinyl -->
+            <div class="vinyl-sheen" aria-hidden="true"></div>
+            <!-- Center Brass Spindle -->
+            <div class="spindle" aria-hidden="true"></div>
+          </div>
+        </button>
+
+        <!-- Brass Tonearm -->
+        <div class="tonearm-assembly" id="tonearm" aria-hidden="true">
+          <div class="tonearm-base">
+            <div class="tonearm-base-inner"></div>
+          </div>
+          <div class="tonearm-arm">
+            <div class="tonearm-tube"></div>
+            <div class="tonearm-headshell">
+              <div class="tonearm-needle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tapHint">برای شنیدن، دکمه پخش را بزن</p>
+    </section>
+
+    <!-- Synchronized Poetic Lines -->
+    <section class="poetry-stage" id="poetryStage" aria-live="polite" aria-atomic="true">
+      <div class="poetry-track" id="poetryTrack"></div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="کنترل پخش آهنگ">
+      <div class="progress-row">
+        <span class="time-label" id="currentTime">۰۰:۰۰</span>
+        <div class="progress-track-wrap">
+          <input
+            type="range"
+            id="progressBar"
+            class="progress-bar"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="نوار زمان آهنگ"
+          />
+          <div class="progress-fill" id="progressFill" aria-hidden="true"></div>
+        </div>
+        <span class="time-label" id="durationTime">۰۳:۰۳</span>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="icon-btn" id="replayBtn" aria-label="پخش از ابتدا" title="پخش از ابتدا">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <button type="button" class="play-btn" id="playPauseBtn" aria-label="پخش آهنگ">
+          <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+            <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+          </svg>
+        </button>
+
+        <button type="button" class="text-btn" id="openLetterBtn">
+          متن کامل
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Letter Modal -->
+  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle" hidden>
+    <div class="letter-backdrop" id="letterBackdrop"></div>
+    <div class="letter-sheet">
+      <div class="letter-header">
+        <h2 class="letter-title" id="letterModalTitle">نامه‌ای برای مادرم</h2>
+        <button type="button" class="close-btn" id="closeLetterBtn" aria-label="بستن نامه">✕</button>
+      </div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-footer">
+        <span class="letter-signature">روزت مبارک، فرشته‌ی زمینی من</span>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" src="music.mp3" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
+
